@@ -1,0 +1,124 @@
+services:
+  eureka-server:
+    build: ./eureka-server
+    ports: ["8761:8761"]
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+
+  autenticacion-servicio:
+    build: ./autenticacion-servicio
+    ports: ["8090:8090"]
+    environment:
+      - SPRING_PROFILES_ACTIVE=h2
+      - EUREKA_URL=http://eureka-server:8761/eureka
+      - JWT_SECRET=FoodFastClaveJWTUltraSegura2026ParaMicroserviciosConMasDe42Caracteres
+    depends_on:
+      - eureka-server
+
+  catalogo-servicio-v2:
+    build: ./catalogo-servicio-v2
+    ports: ["8081:8081"]
+    environment:
+      - SPRING_PROFILES_ACTIVE=h2
+      - EUREKA_URL=http://eureka-server:8761/eureka
+      - JWT_SECRET=FoodFastClaveJWTUltraSegura2026ParaMicroserviciosConMasDe42Caracteres
+    depends_on:
+      - eureka-server
+
+  inventario-servicio-v2:
+    build: ./inventario-servicio-v2
+    ports: ["8082:8082"]
+    environment:
+      - SPRING_PROFILES_ACTIVE=h2
+      - EUREKA_URL=http://eureka-server:8761/eureka
+      - JWT_SECRET=FoodFastClaveJWTUltraSegura2026ParaMicroserviciosConMasDe42Caracteres
+    depends_on:
+      - eureka-server
+
+  pedido-servicio:
+    build: ./pedido-servicio
+    ports: ["8083:8083"]
+    environment:
+      - SPRING_PROFILES_ACTIVE=h2
+      - EUREKA_URL=http://eureka-server:8761/eureka
+      - JWT_SECRET=FoodFastClaveJWTUltraSegura2026ParaMicroserviciosConMasDe42Caracteres
+    depends_on:
+      - eureka-server
+
+  reparto-servicio:
+    build: ./reparto-servicio
+    ports: ["8084:8084"]
+    environment:
+      - SPRING_PROFILES_ACTIVE=h2
+      - EUREKA_URL=http://eureka-server:8761/eureka
+      - JWT_SECRET=FoodFastClaveJWTUltraSegura2026ParaMicroserviciosConMasDe42Caracteres
+    depends_on:
+      - eureka-server
+
+  cliente-servicio:
+    build: ./cliente-servicio
+    ports: ["8085:8085"]
+    environment:
+      - SPRING_PROFILES_ACTIVE=h2
+      - EUREKA_URL=http://eureka-server:8761/eureka
+      - JWT_SECRET=FoodFastClaveJWTUltraSegura2026ParaMicroserviciosConMasDe42Caracteres
+    depends_on:
+      - eureka-server
+
+  pago-servicio:
+    build: ./pago-servicio
+    ports: ["8086:8086"]
+    environment:
+      - SPRING_PROFILES_ACTIVE=h2
+      - EUREKA_URL=http://eureka-server:8761/eureka
+      - JWT_SECRET=FoodFastClaveJWTUltraSegura2026ParaMicroserviciosConMasDe42Caracteres
+    depends_on:
+      - eureka-server
+
+  restaurante-servicio:
+    build: ./restaurante-servicio
+    ports: ["8087:8087"]
+    environment:
+      - SPRING_PROFILES_ACTIVE=h2
+      - EUREKA_URL=http://eureka-server:8761/eureka
+      - JWT_SECRET=FoodFastClaveJWTUltraSegura2026ParaMicroserviciosConMasDe42Caracteres
+    depends_on:
+      - eureka-server
+
+  resena-servicio:
+    build: ./resena-servicio
+    ports: ["8088:8088"]
+    environment:
+      - SPRING_PROFILES_ACTIVE=h2
+      - EUREKA_URL=http://eureka-server:8761/eureka
+      - JWT_SECRET=FoodFastClaveJWTUltraSegura2026ParaMicroserviciosConMasDe42Caracteres
+    depends_on:
+      - eureka-server
+
+  notificacion-servicio:
+    build: ./notificacion-servicio
+    ports: ["8089:8089"]
+    environment:
+      - SPRING_PROFILES_ACTIVE=h2
+      - EUREKA_URL=http://eureka-server:8761/eureka
+      - JWT_SECRET=FoodFastClaveJWTUltraSegura2026ParaMicroserviciosConMasDe42Caracteres
+    depends_on:
+      - eureka-server
+
+  api-gateway:
+    build: ./api-gateway
+    ports: ["8080:8080"]
+    environment:
+      - EUREKA_URL=http://eureka-server:8761/eureka
+    depends_on:
+      - eureka-server
+      - autenticacion-servicio
+      - inventario-servicio-v2
+      - catalogo-servicio-v2
+      - pedido-servicio
+      - reparto-servicio
+      - cliente-servicio
+      - pago-servicio
+      - restaurante-servicio
+      - resena-servicio
+      - notificacion-servicio
